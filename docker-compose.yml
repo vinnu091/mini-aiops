@@ -1,0 +1,42 @@
+services:
+  mini-aiops:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=3d"
+    depends_on:
+      - mini-aiops
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.4.1-ubuntu-slim
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:
+  grafana_data:

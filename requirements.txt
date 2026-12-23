@@ -1,0 +1,8 @@
+# API backend and system monitoring
+fastapi>=0.110,<1.0
+uvicorn>=0.29,<1.0
+psutil>=5.9,<7.0
+prometheus-client>=0.20,<1.0
+
+# Isolation Forest anomaly detection
+scikit-learn>=1.4,<2.0
