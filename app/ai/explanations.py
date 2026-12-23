@@ -4,7 +4,7 @@ import json
 import os
 import socket
 from collections.abc import Mapping
-from typing import TypedDict
+from typing_extensions import TypedDict
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 

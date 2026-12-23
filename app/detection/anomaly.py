@@ -1,7 +1,7 @@
 """Lightweight Isolation Forest detection for host utilization metrics."""
 
 from collections.abc import Mapping, Sequence
-from typing import TypedDict
+from typing_extensions import TypedDict
 
 from sklearn.ensemble import IsolationForest
 

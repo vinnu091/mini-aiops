@@ -1,6 +1,6 @@
 """Collect basic host metrics with psutil."""
 
-from typing import TypedDict
+from typing_extensions import TypedDict
 
 import psutil
 

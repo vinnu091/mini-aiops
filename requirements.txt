@@ -7,3 +7,4 @@ prometheus-client>=0.20,<1.0
 # Isolation Forest anomaly detection
 scikit-learn>=1.4,<2.0
 pytest
+typing-extensions
