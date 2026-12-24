@@ -4,6 +4,20 @@ A lightweight Mini AIOps platform with system monitoring, anomaly detection,
 LLM incident explanations, and Prometheus/Grafana observability. Telegram alerts
 remain a future integration.
 
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    A[Ubuntu EC2 System] --> B[Python Monitoring Agent]
+    B --> C[FastAPI]
+    C --> D[Prometheus]
+    D --> E[Grafana Dashboard]
+    C --> F[Anomaly Detection]
+    F --> G[Isolation Forest + Thresholds]
+    F --> H[Ollama LLM]
+    H --> I[Incident Explanation]
+    J[GitHub Actions] --> K[Automated Tests]
+```
 ## Project layout
 
 ```text
