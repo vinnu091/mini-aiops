@@ -229,3 +229,14 @@ stored in named volumes. To stop the services, run `docker compose down` (the
 named data volumes are kept).
 
 Telegram notifications are not implemented yet.
+
+## 📊 Grafana Monitoring Dashboard
+
+The dashboard visualizes real-time system metrics collected by the Mini AIOps monitoring agent.
+
+![Grafana Dashboard](grafana-dashboard.png)
+
+Metrics monitored:
+- CPU Usage
+- RAM Usage
+- Disk Usage
